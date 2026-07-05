@@ -4,16 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fadhiil Akmal Hamizan — Software · Data · Games</title>
-  <meta name="description" content="Fadhiil Akmal Hamizan — Information Systems student at ITS Surabaya. Full-stack developer, award-winning game maker, and open-source contributor. Building elegant tech from complex problems." />
+  <meta name="description" content="Fadhiil Akmal Hamizan — Information Systems student at ITS Surabaya. Full-stack developer, award-winning game maker, and open-source tinkerer. Building elegant tech from complex problems." />
   <meta name="author" content="Fadhiil Akmal Hamizan" />
   <meta name="theme-color" content="#060611" />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fadhiil Akmal Hamizan — Portfolio" />
-  <meta property="og:description" content="Full-stack developer · award-winning game maker · open-source contributor. ITS Surabaya." />
-  <meta property="og:url" content="https://fadhiilhamizan.github.io/" />
+  <link rel="canonical" href="https://fadhiilhamizan.github.io/" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7ef8'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-family='Arial' font-size='58' font-weight='bold' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fadhiil Akmal Hamizan" />
+  <meta property="og:title" content="Fadhiil Akmal Hamizan — Software · Data · Games" />
+  <meta property="og:description" content="Full-stack developer · award-winning game maker · open-source tinkerer. Information Systems @ ITS Surabaya." />
+  <meta property="og:url" content="https://fadhiilhamizan.github.io/" />
+  <meta property="og:image" content="https://fadhiilhamizan.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fadhiil Akmal Hamizan — Information Systems @ ITS Surabaya · Full-stack · Data · Games" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fadhiil Akmal Hamizan — Software · Data · Games" />
+  <meta name="twitter:description" content="Full-stack developer · award-winning game maker · open-source tinkerer. Information Systems @ ITS Surabaya." />
+  <meta name="twitter:image" content="https://fadhiilhamizan.github.io/assets/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fadhiil Akmal Hamizan",
+    "url": "https://fadhiilhamizan.github.io/",
+    "image": "https://fadhiilhamizan.github.io/assets/og-image.png",
+    "jobTitle": "Full-stack Developer",
+    "description": "Information Systems undergraduate at ITS Surabaya — full-stack developer, award-winning game maker, and open-source tinkerer.",
+    "email": "mailto:fadhiilhamizan2004@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Surabaya", "addressCountry": "ID" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Institut Teknologi Sepuluh Nopember (ITS)" },
+    "knowsLanguage": ["en", "id"],
+    "sameAs": [
+      "https://github.com/fadhiilhamizan",
+      "https://linkedin.com/in/fadhiil-akmal-hamizan/"
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,6 +71,8 @@
 </head>
 <body>
 
+  <a href="#top" class="skip-link" data-en="Skip to content" data-id="Lewati ke konten">Skip to content</a>
+
   <!-- Living aurora background -->
   <div class="aurora" aria-hidden="true">
     <div class="orb orb-1"></div>
@@ -48,7 +87,7 @@
   <!-- NAV -->
   <nav>
     <a href="#top" class="nav-logo">Fadhiil<em>.dev</em></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-en="About" data-id="Tentang">About</a></li>
       <li><a href="#projects" data-en="Work" data-id="Karya">Work</a></li>
       <li><a href="#experience" data-en="Experience" data-id="Pengalaman">Experience</a></li>
@@ -64,11 +103,14 @@
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <a href="mailto:fadhiilhamizan2004@gmail.com" class="nav-cta" data-en="Get in touch" data-id="Hubungi saya">Get in touch</a>
+      <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation menu" data-en-aria="Toggle navigation menu" data-id-aria="Buka atau tutup menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
   <!-- HERO -->
-  <header class="hero wrap" id="top">
+  <header class="hero wrap" id="top" tabindex="-1">
     <div class="hero-left">
       <div class="hero-eyebrow reveal"><span class="dot"></span> <span data-en="Available for internships &amp; collaboration" data-id="Terbuka untuk magang &amp; kolaborasi">Available for internships &amp; collaboration</span></div>
       <h1 class="hero-title reveal d1">
@@ -76,9 +118,9 @@
         <span class="outline">Hamizan</span>
       </h1>
       <p class="hero-desc reveal d2" data-html
-         data-en="Information Systems undergraduate at <strong>ITS Surabaya</strong> — building full-stack web platforms, award-winning games, and open-source tools. I turn complex problems into elegant, well-engineered software."
-         data-id="Mahasiswa Sistem Informasi di <strong>ITS Surabaya</strong> — membangun platform web full-stack, game peraih penghargaan, dan perkakas open-source. Saya mengubah masalah rumit menjadi perangkat lunak yang elegan dan rapi.">
-        Information Systems undergraduate at <strong>ITS Surabaya</strong> — building full-stack web platforms, award-winning games, and open-source tools. I turn complex problems into elegant, well-engineered software.
+         data-en="Information Systems undergraduate at <strong>ITS Surabaya</strong> — building full-stack web platforms, award-winning games, and open-source browser tooling. I turn complex problems into elegant, well-engineered software."
+         data-id="Mahasiswa Sistem Informasi di <strong>ITS Surabaya</strong> — membangun platform web full-stack, game peraih penghargaan, dan perkakas peramban open-source. Saya mengubah masalah rumit menjadi perangkat lunak yang elegan dan rapi.">
+        Information Systems undergraduate at <strong>ITS Surabaya</strong> — building full-stack web platforms, award-winning games, and open-source browser tooling. I turn complex problems into elegant, well-engineered software.
       </p>
       <div class="hero-actions reveal d3">
         <a href="#projects" class="btn btn-primary">
@@ -136,7 +178,7 @@
       </div>
       <div class="glass-card mini-stat reveal d3">
         <div class="ms-label" data-en="Languages" data-id="Bahasa">Languages</div>
-        <div class="ms-value"><span data-count="8">0</span>+</div>
+        <div class="ms-value"><span data-count="8">0</span></div>
         <div class="ms-sub">Java, Python, PHP, JS…</div>
       </div>
       <div class="glass-card mini-stat span-2 reveal d4">
@@ -174,9 +216,9 @@
           From shipping a <span class="hl">full-stack book marketplace with Laravel</span> to a backend-proxied <span class="hl">weather dashboard with a living UI</span>, to winning a national game development competition — I chase projects that demand both technical depth and creative thinking.
         </p>
         <p data-html
-           data-en="Outside code, I contribute to open-source browser tools, design interfaces in Figma, and analyze data with Python, R, Tableau, and Power BI. I believe the best software is invisible — it just works."
-           data-id="Di luar koding, saya berkontribusi pada perkakas peramban open-source, mendesain antarmuka di Figma, dan menganalisis data dengan Python, R, Tableau, serta Power BI. Saya percaya perangkat lunak terbaik itu tak terlihat — ia tinggal bekerja.">
-          Outside code, I contribute to open-source browser tools, design interfaces in Figma, and analyze data with Python, R, Tableau, and Power BI. I believe the best software is invisible — it just works.
+           data-en="Outside code, I maintain a fork of an open-source browser tool, design interfaces in Figma, and analyze data with Python, R, Tableau, and Power BI. I believe the best software is invisible — it just works."
+           data-id="Di luar koding, saya memelihara fork perkakas peramban open-source, mendesain antarmuka di Figma, dan menganalisis data dengan Python, R, Tableau, serta Power BI. Saya percaya perangkat lunak terbaik itu tak terlihat — ia tinggal bekerja.">
+          Outside code, I maintain a fork of an open-source browser tool, design interfaces in Figma, and analyze data with Python, R, Tableau, and Power BI. I believe the best software is invisible — it just works.
         </p>
         <div class="interest-row">
           <span class="chip">🎮 Game Dev</span>
@@ -192,14 +234,14 @@
         <div class="glass-card panel" data-tilt>
           <div class="panel-title" data-en="Quick stack" data-id="Teknologi utama">Quick stack</div>
           <div class="quick-stack">
-            <span class="stack-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" /> React</span>
-            <span class="stack-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" /> Laravel</span>
-            <span class="stack-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" /> Node.js</span>
-            <span class="stack-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" /> Python</span>
-            <span class="stack-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" /> JavaScript</span>
-            <span class="stack-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" /> Figma</span>
-            <span class="stack-pill"><img src="https://cdn.simpleicons.org/tableau/E22427" alt="" /> Tableau</span>
-            <span class="stack-pill"><img src="https://cdn.simpleicons.org/powerbi/F2C811" alt="" /> Power BI</span>
+            <span class="stack-pill"><img src="assets/icons/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> React</span>
+            <span class="stack-pill"><img src="assets/icons/laravel.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> Laravel</span>
+            <span class="stack-pill"><img src="assets/icons/nodejs.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> Node.js</span>
+            <span class="stack-pill"><img src="assets/icons/python.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> Python</span>
+            <span class="stack-pill"><img src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> JavaScript</span>
+            <span class="stack-pill"><img src="assets/icons/figma.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> Figma</span>
+            <span class="stack-pill"><img src="assets/icons/tableau.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> Tableau</span>
+            <span class="stack-pill"><img src="assets/icons/powerbi.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /> Power BI</span>
           </div>
         </div>
         <div class="glass-card panel" data-tilt>
@@ -260,11 +302,11 @@
           <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Backend proxy + TTL caching" data-id="Backend proxy + cache TTL">Backend proxy + TTL caching</span></div>
           <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Interactive SVG charts" data-id="Grafik SVG interaktif">Interactive SVG charts</span></div>
           <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Leaflet radar + RainViewer" data-id="Radar Leaflet + RainViewer">Leaflet radar + RainViewer</span></div>
-          <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Installable PWA, offline-ready" data-id="PWA terinstal, siap offline">Installable PWA, offline-ready</span></div>
-          <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Rate-limited, tested API" data-id="API ber-rate-limit & teruji">Rate-limited, tested API</span></div>
+          <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="City search + geolocation" data-id="Pencarian kota + geolokasi">City search + geolocation</span></div>
+          <div class="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="7-day &amp; hourly forecast" data-id="Ramalan 7 hari &amp; per jam">7-day &amp; hourly forecast</span></div>
         </div>
         <div class="stack-row">
-          <span class="tag">React</span><span class="tag">Vite</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Tailwind CSS</span><span class="tag">Leaflet</span><span class="tag">PWA</span>
+          <span class="tag">React</span><span class="tag">Vite</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Tailwind CSS</span><span class="tag">Leaflet</span>
         </div>
         <div class="featured-foot">
           <a href="project.html#atmosfer" class="plink"><span data-en="Read case study" data-id="Baca studi kasus">Read case study</span>
@@ -384,8 +426,8 @@
       <!-- Bookuy -->
       <article class="glass-card project-card reveal" data-tilt>
         <div class="project-top">
-          <div class="project-icon">📚</div>
-          <span class="badge badge-green" data-en="Live" data-id="Live">Live</span>
+          <div class="project-icon" aria-hidden="true">📚</div>
+          <span class="badge badge-violet" data-en="Capstone" data-id="Proyek Capstone">Capstone</span>
         </div>
         <div class="project-num" data-en="01 / Web Platform" data-id="01 / Platform Web">01 / Web Platform</div>
         <h3 class="project-title">Bookuy</h3>
@@ -407,7 +449,7 @@
       <!-- uBlock -->
       <article class="glass-card project-card reveal d1" data-tilt>
         <div class="project-top">
-          <div class="project-icon">🛡️</div>
+          <div class="project-icon" aria-hidden="true">🛡️</div>
           <span class="badge badge-pink" data-en="Open Source" data-id="Open Source">Open Source</span>
         </div>
         <div class="project-num" data-en="02 / Browser Extension" data-id="02 / Ekstensi Peramban">02 / Browser Extension</div>
@@ -427,34 +469,13 @@
         </div>
       </article>
 
-      <!-- GEMASTIK -->
-      <article class="glass-card project-card reveal d2" data-tilt>
-        <div class="project-top">
-          <div class="project-icon">🎮</div>
-          <span class="badge badge-violet" data-en="Finalist" data-id="Finalis">Finalist</span>
-        </div>
-        <div class="project-num" data-en="03 / Game Development" data-id="03 / Pengembangan Game">03 / Game Development</div>
-        <h3 class="project-title">GEMASTIK Entry</h3>
-        <div class="project-year">2024</div>
-        <p class="project-desc" data-en="Selected as an Internal ITS Finalist for the prestigious national GEMASTIK competition, Game Application Development category — one of few projects internally endorsed to represent ITS at the national level." data-id="Terpilih sebagai Finalis Internal ITS untuk kompetisi nasional bergengsi GEMASTIK, kategori Pengembangan Aplikasi Game — salah satu dari sedikit proyek yang diendorse internal untuk mewakili ITS di tingkat nasional.">Selected as an Internal ITS Finalist for the prestigious national GEMASTIK competition, Game Application Development category — one of few projects internally endorsed to represent ITS at the national level.</p>
-        <div class="stack-row">
-          <span class="tag">Game Dev</span><span class="tag">Interaction Design</span>
-        </div>
-        <div class="project-foot">
-          <a href="project.html#gemastik" class="plink"><span data-en="Case study" data-id="Studi kasus">Case study</span>
-            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <span class="icon-link" style="cursor:default;">🏅 <span data-en="National finalist" data-id="Finalis nasional">National finalist</span></span>
-        </div>
-      </article>
-
       <!-- LoopLook -->
       <article class="glass-card project-card reveal" data-tilt>
         <div class="project-top">
-          <div class="project-icon">♻️</div>
+          <div class="project-icon" aria-hidden="true">♻️</div>
           <span class="badge badge-cyan" data-en="Design" data-id="Desain">Design</span>
         </div>
-        <div class="project-num" data-en="04 / UI/UX Design" data-id="04 / Desain UI/UX">04 / UI/UX Design</div>
+        <div class="project-num" data-en="03 / UI/UX Design" data-id="03 / Desain UI/UX">03 / UI/UX Design</div>
         <h3 class="project-title">LoopLook</h3>
         <div class="project-year">2023</div>
         <p class="project-desc" data-en="UI/UX prototype for a sustainable clothing recycling app. Focused on intuitive user flows, accessibility, and reducing cognitive load for a mobile-first experience." data-id="Prototipe UI/UX untuk aplikasi daur ulang pakaian berkelanjutan. Fokus pada alur pengguna intuitif, aksesibilitas, dan pengurangan beban kognitif untuk pengalaman mobile-first.">UI/UX prototype for a sustainable clothing recycling app. Focused on intuitive user flows, accessibility, and reducing cognitive load for a mobile-first experience.</p>
@@ -466,27 +487,6 @@
             <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
           <span class="icon-link" style="cursor:default;">🎨 <span data-en="UI prototype" data-id="Prototipe UI">UI prototype</span></span>
-        </div>
-      </article>
-
-      <!-- GDSC -->
-      <article class="glass-card project-card reveal d1" data-tilt>
-        <div class="project-top">
-          <div class="project-icon">⚡</div>
-          <span class="badge badge-gold" data-en="Competed" data-id="Berkompetisi">Competed</span>
-        </div>
-        <div class="project-num" data-en="05 / Competitive Programming" data-id="05 / Pemrograman Kompetitif">05 / Competitive Programming</div>
-        <h3 class="project-title">GDSC Contest</h3>
-        <div class="project-year">2024</div>
-        <p class="project-desc" data-en="Competed in Google Developer Student Clubs' internationally-attended programming event with 150+ participants, solving complex algorithmic challenges under time pressure." data-id="Berkompetisi dalam ajang pemrograman Google Developer Student Clubs yang dihadiri peserta internasional (150+ peserta), memecahkan tantangan algoritmik kompleks di bawah tekanan waktu.">Competed in Google Developer Student Clubs' internationally-attended programming event with 150+ participants, solving complex algorithmic challenges under time pressure.</p>
-        <div class="stack-row">
-          <span class="tag">Algorithms</span><span class="tag">Data Structures</span>
-        </div>
-        <div class="project-foot">
-          <a href="project.html#gdsc" class="plink"><span data-en="Case study" data-id="Studi kasus">Case study</span>
-            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <span class="icon-link" style="cursor:default;">⚡ <span data-en="150+ competitors" data-id="150+ peserta">150+ competitors</span></span>
         </div>
       </article>
 
@@ -585,42 +585,42 @@
     <div class="skills-grid">
       <div class="glass-card skills-group reveal" data-tilt>
         <div class="skills-group-title" data-en="Programming" data-id="Pemrograman">Programming</div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" /><span class="skill-name">Java</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" /><span class="skill-name">JavaScript</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" /><span class="skill-name">Python</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" /><span class="skill-name">PHP</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" /><span class="skill-name">C#</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/lua/lua-original.svg" alt="" /><span class="skill-name">Lua</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt="" /><span class="skill-name">R</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" /><span class="skill-name">SQL</span></div>
+        <div class="skill-row"><img src="assets/icons/java.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Java</span></div>
+        <div class="skill-row"><img src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">JavaScript</span></div>
+        <div class="skill-row"><img src="assets/icons/python.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Python</span></div>
+        <div class="skill-row"><img src="assets/icons/php.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">PHP</span></div>
+        <div class="skill-row"><img src="assets/icons/csharp.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">C#</span></div>
+        <div class="skill-row"><img src="assets/icons/lua.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Lua</span></div>
+        <div class="skill-row"><img src="assets/icons/r.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">R</span></div>
+        <div class="skill-row"><img src="assets/icons/sql.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">SQL</span></div>
       </div>
 
       <div class="glass-card skills-group reveal d1" data-tilt>
         <div class="skills-group-title" data-en="Web &amp; Frameworks" data-id="Web &amp; Framework">Web &amp; Frameworks</div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" /><span class="skill-name">React</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" /><span class="skill-name">Node.js / Express</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" /><span class="skill-name">Laravel 12</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" /><span class="skill-name">HTML5</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" /><span class="skill-name">CSS3</span></div>
-        <div class="skill-row"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="" /><span class="skill-name">Tailwind CSS</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" /><span class="skill-name">MySQL</span></div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" /><span class="skill-name">Git &amp; GitHub</span></div>
+        <div class="skill-row"><img src="assets/icons/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">React</span></div>
+        <div class="skill-row"><img src="assets/icons/nodejs.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Node.js / Express</span></div>
+        <div class="skill-row"><img src="assets/icons/laravel.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Laravel 12</span></div>
+        <div class="skill-row"><img src="assets/icons/html5.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">HTML5</span></div>
+        <div class="skill-row"><img src="assets/icons/css3.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">CSS3</span></div>
+        <div class="skill-row"><img src="assets/icons/tailwindcss.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Tailwind CSS</span></div>
+        <div class="skill-row"><img src="assets/icons/mysql.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">MySQL</span></div>
+        <div class="skill-row"><img src="assets/icons/git.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Git &amp; GitHub</span></div>
       </div>
 
       <div class="glass-card skills-group reveal d2" data-tilt>
         <div class="skills-group-title" data-en="Analytics &amp; BI" data-id="Analitik &amp; BI">Analytics &amp; BI</div>
-        <div class="skill-row"><img src="https://cdn.simpleicons.org/tableau/E22427" alt="" /><span class="skill-name">Tableau</span></div>
-        <div class="skill-row"><img src="https://cdn.simpleicons.org/powerbi/F2C811" alt="" /><span class="skill-name">Power BI</span></div>
-        <div class="skill-row"><img src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="" /><span class="skill-name">Microsoft Excel</span></div>
-        <div class="skill-row"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="" /><span class="skill-name">Google Sheets</span></div>
+        <div class="skill-row"><img src="assets/icons/tableau.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Tableau</span></div>
+        <div class="skill-row"><img src="assets/icons/powerbi.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Power BI</span></div>
+        <div class="skill-row"><img src="assets/icons/excel.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Microsoft Excel</span></div>
+        <div class="skill-row"><img src="assets/icons/googlesheets.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Google Sheets</span></div>
       </div>
 
       <div class="glass-card skills-group reveal d3" data-tilt>
         <div class="skills-group-title" data-en="Design &amp; Creative" data-id="Desain &amp; Kreatif">Design &amp; Creative</div>
-        <div class="skill-row"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" /><span class="skill-name">Figma</span></div>
-        <div class="skill-row"><img src="https://www.google.com/s2/favicons?domain=canva.com&amp;sz=64" alt="" /><span class="skill-name">Canva</span></div>
-        <div class="skill-row"><img src="https://www.google.com/s2/favicons?domain=capcut.com&amp;sz=64" alt="" /><span class="skill-name">CapCut</span></div>
-        <div class="skill-row"><img src="https://www.google.com/s2/favicons?domain=ibispaint.com&amp;sz=64" alt="" /><span class="skill-name">Ibis Paint X</span></div>
+        <div class="skill-row"><img src="assets/icons/figma.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Figma</span></div>
+        <div class="skill-row"><img src="assets/icons/canva.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Canva</span></div>
+        <div class="skill-row"><img src="assets/icons/capcut.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">CapCut</span></div>
+        <div class="skill-row"><img src="assets/icons/ibispaint.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span class="skill-name">Ibis Paint X</span></div>
       </div>
     </div>
   </section>
@@ -634,7 +634,7 @@
 
     <div class="awards-grid">
       <div class="glass-card award-card reveal" data-tilt>
-        <div class="award-icon">🥇</div>
+        <div class="award-icon" aria-hidden="true">🥇</div>
         <div>
           <div class="award-title" data-en="1st Place — Game Application Development" data-id="Juara 1 — Pengembangan Aplikasi Game">1st Place — Game Application Development</div>
           <div class="award-event">ISCOM (Information System Competition) 2024</div>
@@ -642,7 +642,7 @@
         </div>
       </div>
       <div class="glass-card award-card reveal d1" data-tilt>
-        <div class="award-icon">🏅</div>
+        <div class="award-icon" aria-hidden="true">🏅</div>
         <div>
           <div class="award-title" data-en="Internal ITS Finalist" data-id="Finalis Internal ITS">Internal ITS Finalist</div>
           <div class="award-event">GEMASTIK 2024 — Game Application Development</div>
@@ -650,7 +650,7 @@
         </div>
       </div>
       <div class="glass-card award-card reveal d2" data-tilt>
-        <div class="award-icon">🎓</div>
+        <div class="award-icon" aria-hidden="true">🎓</div>
         <div>
           <div class="award-title" data-en="Advanced English Certification" data-id="Sertifikasi Bahasa Inggris Tingkat Lanjut">Advanced English Certification</div>
           <div class="award-event">LBA LIA Jakarta — Advanced Level English Course</div>
@@ -658,7 +658,7 @@
         </div>
       </div>
       <div class="glass-card award-card reveal d3" data-tilt>
-        <div class="award-icon">🥋</div>
+        <div class="award-icon" aria-hidden="true">🥋</div>
         <div>
           <div class="award-title" data-en="Taekwondo Practitioner" data-id="Praktisi Taekwondo">Taekwondo Practitioner</div>
           <div class="award-event" data-en="Extensive training &amp; competition practice" data-id="Latihan intensif &amp; praktik kompetisi">Extensive training &amp; competition practice</div>
@@ -690,10 +690,6 @@
         <a href="https://github.com/fadhiilhamizan" target="_blank" rel="noopener" class="contact-link">
           <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           GitHub
-        </a>
-        <a href="tel:+6281311598126" class="contact-link">
-          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.27-.83a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          +62 813-1159-8126
         </a>
       </div>
     </div>

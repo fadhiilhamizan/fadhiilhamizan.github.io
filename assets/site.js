@@ -58,6 +58,28 @@
     });
   }
 
+  /* ── Mobile nav drawer ─────────────────────────────────────── */
+  var navBtn = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navLinks');
+  if (navBtn && navMenu) {
+    var setNav = function (open) {
+      navMenu.classList.toggle('open', open);
+      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navBtn.addEventListener('click', function () {
+      setNav(!navMenu.classList.contains('open'));
+    });
+    navMenu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) { setNav(false); navBtn.focus(); }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 980) setNav(false);
+    });
+  }
+
   /* ── Scroll progress bar ───────────────────────────────────── */
   var bar = document.getElementById('progress');
   if (bar) {

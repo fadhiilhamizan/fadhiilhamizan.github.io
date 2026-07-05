@@ -27,7 +27,7 @@
   --bg-2: #0b0b1d;
   --text: #f4f3ff;
   --text-2: rgba(244, 243, 255, 0.66);
-  --text-3: rgba(244, 243, 255, 0.40);
+  --text-3: rgba(244, 243, 255, 0.58);
 
   --glass: rgba(255, 255, 255, 0.055);
   --glass-strong: rgba(255, 255, 255, 0.09);
@@ -52,7 +52,7 @@
   --bg-2: #f4f0ff;
   --text: #0d0d1c;
   --text-2: rgba(13, 13, 28, 0.64);
-  --text-3: rgba(13, 13, 28, 0.42);
+  --text-3: rgba(13, 13, 28, 0.60);
 
   --glass: rgba(255, 255, 255, 0.55);
   --glass-strong: rgba(255, 255, 255, 0.72);
@@ -180,6 +180,18 @@ nav {
 
 .nav-cta { font-size: 0.85rem; font-weight: 600; color: #fff; background: linear-gradient(120deg, var(--accent), #6d4bff); padding: 0.5rem 1.15rem; border-radius: var(--radius-pill); text-decoration: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(109, 75, 255, 0.45); transition: transform 0.25s var(--ease), box-shadow 0.25s; }
 .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(109, 75, 255, 0.6); }
+
+/* Hamburger toggle — shown on mobile/tablet via media query */
+.nav-toggle { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); cursor: pointer; place-items: center; gap: 4px; grid-auto-flow: row; flex-shrink: 0; transition: background 0.25s; }
+.nav-toggle:hover { background: var(--glass-strong); }
+.nav-toggle span { display: block; width: 17px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.3s var(--ease), opacity 0.2s; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Skip-to-content link (a11y) — visible only when focused */
+.skip-link { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -180%); z-index: 300; padding: 0.7rem 1.3rem; border-radius: var(--radius-pill); background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9rem; text-decoration: none; box-shadow: var(--shadow-lift); transition: transform 0.25s var(--ease); }
+.skip-link:focus { transform: translate(-50%, 0); outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── LAYOUT ── */
 .wrap { width: min(92%, var(--maxw)); margin-inline: auto; }
@@ -479,9 +491,27 @@ footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--glass-border); disp
   .featured { grid-template-columns: 1fr; }
   .featured.reverse .featured-visual, .featured.reverse .featured-body { order: 0; }
   .featured-visual { min-height: 240px; order: -1; }
-  .nav-links { display: none; }
   .cs-layout { grid-template-columns: 1fr; }
   .cs-side { position: static; }
+
+  /* Mobile nav drawer — reuses .nav-links as a glass dropdown */
+  .nav-toggle { display: inline-grid; }
+  .nav-links {
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+    flex-direction: column; gap: 0.2rem; padding: 0.5rem;
+    background: var(--glass-strong);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border); border-radius: var(--radius);
+    box-shadow: var(--shadow-lift), inset 0 1px 0 var(--glass-highlight);
+    opacity: 0; visibility: hidden; transform: translateY(-10px) scale(0.98);
+    transform-origin: top center; pointer-events: none;
+    transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), visibility 0.28s;
+  }
+  .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+  .nav-links a { display: block; padding: 0.7rem 1rem; font-size: 0.95rem; border-radius: var(--radius-sm); }
+
+  /* Perf: drop the two heaviest blurred orbs on smaller screens */
+  .orb-4, .orb-5 { display: none; }
 }
 @media (max-width: 560px) {
   section { padding: 4.5rem 0; }
@@ -493,6 +523,9 @@ footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--glass-border); disp
   .nav-cta { display: none; }
   .exp-bullets li { font-size: 0.85rem; }
   .m-heat { display: none; }
+  /* Perf: further reduce compositing cost on phones */
+  .orb-3 { display: none; }
+  body::after { display: none; }
 }
 
 /* ── REDUCED MOTION ── */
