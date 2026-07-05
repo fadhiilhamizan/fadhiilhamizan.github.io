@@ -296,8 +296,23 @@ section { padding: 6.5rem 0; }
 .sea-life { position: absolute; font-size: 1.7rem; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); pointer-events: none; }
 @keyframes bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
 
+/* Golden-black variant (Momentum) */
+.featured-visual.momentum-visual { background: radial-gradient(130% 110% at 28% 8%, #4a3808 0%, #241a06 42%, #0b0803 100%); animation: none; }
+.m-glow { position: absolute; inset: 0; background: radial-gradient(52% 46% at 50% 40%, rgba(251,191,36,0.22), transparent 70%); pointer-events: none; }
+.m-ring { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); width: 116px; height: 116px; border-radius: 50%; background: conic-gradient(#fbbf24 0 0.72turn, rgba(251,191,36,0.16) 0.72turn 1turn); display: grid; place-items: center; box-shadow: 0 0 34px rgba(251,191,36,0.28); }
+.m-ring::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: #120c03; }
+.m-ring-in { position: relative; text-align: center; line-height: 1.05; }
+.m-ring-num { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; color: #fde68a; }
+.m-ring-sub { font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(253,230,138,0.7); }
+.m-heat { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 92px; display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; }
+.m-cell { aspect-ratio: 1; border-radius: 2px; background: #fbbf24; }
+.mote { position: absolute; bottom: -12px; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, #fde68a, rgba(251,191,36,0.2) 70%, transparent); animation: riseGold linear infinite; pointer-events: none; }
+@keyframes riseGold { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(-300px); opacity: 0; } }
+.momentum-visual .fv-temp { color: #fde68a; }
+
 .fv-badge { position: absolute; top: 1.25rem; left: 1.25rem; z-index: 3; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; color: #fff; background: rgba(255,255,255,0.2); padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 0.4rem; }
 .fv-badge.gold { background: rgba(251,191,36,0.28); border-color: rgba(251,191,36,0.6); }
+.fv-badge.amber { background: rgba(251,191,36,0.22); border-color: rgba(251,191,36,0.55); }
 .fv-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: pulse 2s infinite; }
 .fv-glass { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; z-index: 3; padding: 1rem 1.2rem; border-radius: var(--radius-sm); background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .fv-temp { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; line-height: 1; }
@@ -428,6 +443,7 @@ footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--glass-border); disp
 .cs-hero-bg.pink { background: linear-gradient(165deg, #6b1d4a, #f472b6 55%, #fb923c); }
 .cs-hero-bg.cyan { background: linear-gradient(165deg, #0e4a5b, #22d3ee 60%, #4ade80); }
 .cs-hero-bg.gold { background: linear-gradient(165deg, #5b3d0e, #fbbf24 60%, #fb7185); }
+.cs-hero-bg.amber { background: radial-gradient(130% 120% at 28% 10%, #4a3808 0%, #241a06 45%, #0b0803 100%); }
 .cs-hero-inner { position: relative; z-index: 2; padding: 2.2rem; width: 100%; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.45)); color: #fff; }
 .cs-kicker { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.92; margin-bottom: 0.5rem; }
 .cs-title { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
@@ -476,6 +492,7 @@ footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--glass-border); disp
   nav { padding: 0.5rem 0.5rem 0.5rem 1rem; }
   .nav-cta { display: none; }
   .exp-bullets li { font-size: 0.85rem; }
+  .m-heat { display: none; }
 }
 
 /* ── REDUCED MOTION ── */

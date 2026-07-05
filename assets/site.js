@@ -110,6 +110,17 @@
   }
 
   /* ── Count-up stats ────────────────────────────────────────── */
+  document.querySelectorAll('[data-heatmap]').forEach(function (el) {
+    if (el.childElementCount) return;
+    var n = parseInt(el.getAttribute('data-heatmap'), 10) || 36;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('span');
+      c.className = 'm-cell';
+      c.style.opacity = (0.12 + Math.random() * 0.8).toFixed(2);
+      el.appendChild(c);
+    }
+  });
+
   var counters = document.querySelectorAll('[data-count]');
   function runCount(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);

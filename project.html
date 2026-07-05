@@ -52,7 +52,7 @@
   <!-- Case-study content + renderer (runs before deferred site.js) -->
   <script>
   (function () {
-    var ORDER = ['atmosfer', 'naufragus', 'bookuy', 'ublock', 'gemastik', 'looplook', 'gdsc'];
+    var ORDER = ['atmosfer', 'naufragus', 'momentum', 'bookuy', 'ublock', 'gemastik', 'looplook', 'gdsc'];
     var L = {
       details: { en: 'Details', id: 'Detail' },
       role:    { en: 'Role', id: 'Peran' },
@@ -145,6 +145,48 @@
           { h: { en: 'My role', id: 'Peran saya' }, body: [
             { p: { en: 'As part of Team 54, I worked across game design and development — shaping the concept and story, building mechanics and the 3D world, and polishing the moment-to-moment player experience.',
                     id: 'Sebagai bagian dari Tim 54, saya bekerja lintas desain dan pengembangan game — membentuk konsep dan cerita, membangun mekanik dan dunia 3D, serta memoles pengalaman bermain dari waktu ke waktu.' } }
+          ]}
+        ]
+      },
+
+      momentum: {
+        title: 'Momentum', theme: 'amber',
+        kicker: { en: 'Desktop app · 2026', id: 'Aplikasi desktop · 2026' },
+        tagline: { en: 'A premium, local-first task manager that plans by your energy.', id: 'Manajer tugas premium local-first yang merencanakan sesuai energimu.' },
+        role: { en: 'Solo full-stack desktop build', id: 'Proyek desktop full-stack solo' },
+        year: '2026',
+        stack: ['Electron', 'React 18', 'Zustand', 'React Router', 'Recharts', 'SQLite (sql.js)', 'Vitest', 'Electron Forge'],
+        links: [
+          { label: { en: 'View on GitHub', id: 'Lihat di GitHub' }, href: 'https://github.com/fadhiilhamizan/Momentum', primary: true },
+          { label: { en: 'Download (Releases)', id: 'Unduh (Releases)' }, href: 'https://github.com/fadhiilhamizan/Momentum/releases' }
+        ],
+        sections: [
+          { h: { en: 'Overview', id: 'Ringkasan' }, body: [
+            { p: { en: 'Momentum is a premium, local-first task manager for the desktop, wrapped in a calm golden-black interface. Instead of drowning you in a flat to-do list, it helps you plan by how you actually feel — matching tasks to your energy and the time you have, and suggesting the best next thing to do.',
+                    id: 'Momentum adalah manajer tugas desktop premium yang local-first, dibalut antarmuka golden-black yang tenang. Alih-alih menenggelamkanmu dalam daftar tugas datar, ia membantu merencanakan sesuai perasaanmu — mencocokkan tugas dengan energi dan waktu yang kamu punya, dan menyarankan hal terbaik berikutnya.' } }
+          ]},
+          { h: { en: 'Plan by energy, not guilt', id: 'Rencana berbasis energi, bukan rasa bersalah' }, body: [
+            { p: { en: 'Every task carries a priority, an energy level, a time estimate, and a best time of day. The Today view groups work by energy and offers an “I have X minutes” filter, while a smart momentum pick suggests your best next task for the moment — and never one that is still blocked by a dependency.',
+                    id: 'Setiap tugas memiliki prioritas, tingkat energi, estimasi waktu, dan waktu terbaik dalam sehari. Tampilan Today mengelompokkan pekerjaan berdasarkan energi dan menyediakan filter “Saya punya X menit”, sementara momentum pick cerdas menyarankan tugas terbaik berikutnya untuk saat ini — dan tak pernah yang masih terblokir oleh dependensi.' } }
+          ]},
+          { h: { en: 'What I built', id: 'Yang saya bangun' }, body: [
+            { list: [
+              { en: 'Natural-language quick add that parses due date, time, tags, and priority as you type.', id: 'Quick-add bahasa natural yang mem-parse tanggal, waktu, tag, dan prioritas saat kamu mengetik.' },
+              { en: 'Nested subtasks, task dependencies, and recurring tasks (daily through last-day-of-month).', id: 'Subtugas bertingkat, dependensi tugas, dan tugas berulang (harian hingga hari terakhir bulan).' },
+              { en: 'Colour-coded projects with progress rings, plus filter, sort, drag-to-reorder, and bulk actions with undo.', id: 'Proyek berkode warna dengan progress ring, plus filter, sortir, seret-untuk-urut, dan aksi massal dengan undo.' },
+              { en: 'A calendar week view with drag-to-reschedule, and a Pomodoro focus timer that stays wall-clock accurate across a restart.', id: 'Tampilan kalender mingguan dengan seret-untuk-jadwalkan, dan timer fokus Pomodoro yang tetap akurat meski di-restart.' },
+              { en: 'Streaks, XP & levels, confetti, weekly goals, and daily reflection journaling with mood tracking.', id: 'Streak, XP & level, konfeti, target mingguan, dan jurnal refleksi harian dengan pelacakan suasana hati.' },
+              { en: 'Analytics — completion trend, a 13-week heatmap, by-project breakdown, and plain-language insights — plus a command palette (Ctrl/Cmd+K).', id: 'Analitik — tren penyelesaian, heatmap 13 minggu, rincian per proyek, dan insight berbahasa manusia — plus command palette (Ctrl/Cmd+K).' }
+            ]}
+          ]},
+          { h: { en: 'Under the hood', id: 'Di balik layar' }, body: [
+            { p: { en: 'Momentum is an Electron app: a Node main process handles the window, IPC, auto-update, and auto-backup; a secure preload bridge exposes a tiny API; and a React 18 renderer uses Zustand stores and React Router. Data lives in SQLite via sql.js (WebAssembly) behind a data-access layer with versioned migrations, and charts use Recharts. It ships to Windows, macOS, and Linux through Electron Forge, with Vitest tests and GitHub Actions CI running on every push.',
+                    id: 'Momentum adalah aplikasi Electron: proses utama Node menangani jendela, IPC, auto-update, dan auto-backup; jembatan preload yang aman mengekspos API kecil; dan renderer React 18 memakai store Zustand serta React Router. Data disimpan di SQLite via sql.js (WebAssembly) di balik lapisan akses data dengan migrasi berversi, dan grafik memakai Recharts. Dikirim ke Windows, macOS, dan Linux lewat Electron Forge, dengan tes Vitest dan CI GitHub Actions di setiap push.' } },
+            { callout: { en: 'Local-first by design — no accounts, no cloud, no tracking. Your data never leaves your device.', id: 'Local-first sejak awal — tanpa akun, tanpa cloud, tanpa pelacakan. Datamu tak pernah meninggalkan perangkat.' } }
+          ]},
+          { h: { en: 'Outcome', id: 'Hasil' }, body: [
+            { p: { en: 'My most feature-complete build to date: a polished, tested, cross-platform desktop product — from data model and migrations to packaging, CI, and self-updating releases.',
+                    id: 'Proyek paling lengkap fiturnya sampai saat ini: produk desktop lintas platform yang rapi dan teruji — dari model data dan migrasi hingga paket rilis, CI, dan pembaruan otomatis.' } }
           ]}
         ]
       },
@@ -303,6 +345,7 @@
       var extras = '';
       if (d.theme === 'sky') extras = '<div class="ws-sun"></div><div class="ws-cloud c1"></div><div class="ws-cloud c2"></div>';
       if (d.theme === 'ocean') extras = '<div class="ocean-ray" style="left:20%"></div><div class="ocean-ray" style="left:62%;animation-delay:-3s"></div><span class="sea-life" style="top:26%;left:16%">🐠</span><span class="sea-life" style="top:48%;left:74%;animation-delay:-2s">🪼</span>';
+      if (d.theme === 'amber') extras = '<div class="m-glow"></div><span class="mote" style="left:20%;animation-duration:6s"></span><span class="mote" style="left:50%;animation-duration:7.5s;animation-delay:1s"></span><span class="mote" style="left:78%;animation-duration:6.8s;animation-delay:2s"></span>';
 
       var idx = ORDER.indexOf(id);
       var nextId = ORDER[(idx + 1) % ORDER.length];
