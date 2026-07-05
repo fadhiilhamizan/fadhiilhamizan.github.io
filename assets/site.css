@@ -182,12 +182,15 @@ nav {
 .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(109, 75, 255, 0.6); }
 
 /* Hamburger toggle — shown on mobile/tablet via media query */
-.nav-toggle { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); cursor: pointer; place-items: center; gap: 4px; grid-auto-flow: row; flex-shrink: 0; transition: background 0.25s; }
+.nav-toggle { display: none; position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); cursor: pointer; flex-shrink: 0; transition: background 0.25s; }
 .nav-toggle:hover { background: var(--glass-strong); }
-.nav-toggle span { display: block; width: 17px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.3s var(--ease), opacity 0.2s; }
-.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle span { position: absolute; top: 50%; left: 50%; width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.3s var(--ease), opacity 0.2s var(--ease); }
+.nav-toggle span:nth-child(1) { transform: translate(-50%, -50%) translateY(-5.5px); }
+.nav-toggle span:nth-child(2) { transform: translate(-50%, -50%); }
+.nav-toggle span:nth-child(3) { transform: translate(-50%, -50%) translateY(5.5px); }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
 
 /* Skip-to-content link (a11y) — visible only when focused */
 .skip-link { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -180%); z-index: 300; padding: 0.7rem 1.3rem; border-radius: var(--radius-pill); background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9rem; text-decoration: none; box-shadow: var(--shadow-lift); transition: transform 0.25s var(--ease); }
@@ -494,21 +497,22 @@ footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--glass-border); disp
   .cs-layout { grid-template-columns: 1fr; }
   .cs-side { position: static; }
 
-  /* Mobile nav drawer — reuses .nav-links as a glass dropdown */
-  .nav-toggle { display: inline-grid; }
+  /* Mobile nav drawer — reuses .nav-links as an opaque dropdown */
+  .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: calc(100% + 10px); left: 0; right: 0;
     flex-direction: column; gap: 0.2rem; padding: 0.5rem;
-    background: var(--glass-strong);
+    background: var(--bg-2);
     backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid var(--glass-border); border-radius: var(--radius);
+    border: 1px solid var(--glass-border-strong); border-radius: var(--radius);
     box-shadow: var(--shadow-lift), inset 0 1px 0 var(--glass-highlight);
     opacity: 0; visibility: hidden; transform: translateY(-10px) scale(0.98);
     transform-origin: top center; pointer-events: none;
     transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), visibility 0.28s;
   }
   .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
-  .nav-links a { display: block; padding: 0.7rem 1rem; font-size: 0.95rem; border-radius: var(--radius-sm); }
+  .nav-links a { display: block; padding: 0.75rem 1rem; font-size: 0.95rem; font-weight: 500; color: var(--text); border-radius: var(--radius-sm); }
+  .nav-links a:hover, .nav-links a.active { background: var(--glass-strong); }
 
   /* Perf: drop the two heaviest blurred orbs on smaller screens */
   .orb-4, .orb-5 { display: none; }
