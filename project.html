@@ -88,7 +88,8 @@
         sections: [
           { h: { en: 'Overview', id: 'Ringkasan' }, body: [
             { p: { en: 'Atmosfer is a full-stack weather app built around three ideas: keep secrets off the client, cache aggressively, and let the interface react to the weather itself. Search any city or use your location for current conditions, a 24-hour hourly strip, and a 7-day outlook — and watch the whole UI re-tint to the real sky and time of day at that place.',
-                    id: 'Atmosfer adalah aplikasi cuaca full-stack yang dibangun di atas tiga gagasan: jauhkan rahasia dari klien, cache secara agresif, dan biarkan antarmuka bereaksi terhadap cuaca itu sendiri. Cari kota mana pun atau pakai lokasimu untuk kondisi terkini, strip per jam 24 jam, dan ramalan 7 hari — lalu lihat seluruh UI berubah warna mengikuti langit dan waktu setempat.' } }
+                    id: 'Atmosfer adalah aplikasi cuaca full-stack yang dibangun di atas tiga gagasan: jauhkan rahasia dari klien, cache secara agresif, dan biarkan antarmuka bereaksi terhadap cuaca itu sendiri. Cari kota mana pun atau pakai lokasimu untuk kondisi terkini, strip per jam 24 jam, dan ramalan 7 hari — lalu lihat seluruh UI berubah warna mengikuti langit dan waktu setempat.' } },
+            { img: 'assets/case-studies/atmosfer/01-dashboard.png', caption: { en: 'The main dashboard — current conditions with the sky-tinted interface.', id: 'Dasbor utama — kondisi terkini dengan antarmuka berwarna langit.' } }
           ]},
           { h: { en: 'The challenge', id: 'Tantangan' }, body: [
             { p: { en: 'Calling a weather API straight from the browser is the most common mistake in this kind of project: the API key gets exposed, free-tier quotas burn out fast, and the UI ends up tightly coupled to a messy vendor payload.',
@@ -102,12 +103,15 @@
               { en: 'Dependency-free interactive SVG charts (temperature / precipitation / wind) with hover tooltips.', id: 'Grafik SVG interaktif tanpa dependensi (suhu / presipitasi / angin) dengan tooltip hover.' },
               { en: 'A Leaflet radar map with a RainViewer overlay, code-split so it never bloats the main bundle.', id: 'Peta radar Leaflet dengan overlay RainViewer, dipisah kode agar tak membebani bundel utama.' },
               { en: 'An installable PWA that keeps the last forecast available offline, with full reduced-motion support.', id: 'PWA terinstal yang menyimpan ramalan terakhir secara offline, dengan dukungan reduced-motion penuh.' }
-            ]}
+            ]},
+            { img: 'assets/case-studies/atmosfer/02-forecast.png', caption: { en: 'The 24-hour hourly strip and 7-day outlook with interactive SVG charts.', id: 'Strip per jam 24 jam dan ramalan 7 hari dengan grafik SVG interaktif.' } },
+            { img: 'assets/case-studies/atmosfer/03-radar.png', caption: { en: 'The Leaflet radar map with the RainViewer precipitation overlay.', id: 'Peta radar Leaflet dengan overlay presipitasi RainViewer.' } }
           ]},
           { h: { en: 'Tech & decisions', id: 'Teknologi & keputusan' }, body: [
             { p: { en: 'React + Vite for the dashboard UI; Node and Express for the proxy; an in-memory TTL cache behind a small interface so it can be swapped for Redis without touching callers. Open-Meteo is the default provider (no key required), with OpenWeather and an offline demo mode flowing through the same transform — so the UI cannot tell them apart.',
                     id: 'React + Vite untuk UI dasbor; Node dan Express untuk proxy; cache TTL in-memory di balik antarmuka kecil sehingga bisa diganti Redis tanpa menyentuh pemanggil. Open-Meteo jadi penyedia default (tanpa key), dengan OpenWeather dan mode demo offline melewati transform yang sama — sehingga UI tak bisa membedakannya.' } },
-            { callout: { en: 'The subject of the app is the changing sky — so the interface is one too.', id: 'Subjek aplikasinya adalah langit yang berubah — maka antarmukanya pun ikut berubah.' } }
+            { callout: { en: 'The subject of the app is the changing sky — so the interface is one too.', id: 'Subjek aplikasinya adalah langit yang berubah — maka antarmukanya pun ikut berubah.' } },
+            { img: 'assets/case-studies/atmosfer/04-theming.png', caption: { en: 'The living "sky" theming engine — day, night, and different conditions re-tint the whole UI.', id: 'Mesin tema "langit" hidup — siang, malam, dan kondisi berbeda mewarnai ulang seluruh UI.' } }
           ]},
           { h: { en: 'Outcome', id: 'Hasil' }, body: [
             { p: { en: 'Atmosfer is my flagship portfolio project: it demonstrates third-party API integration, application state management, a real caching strategy, and proper secret handling — end to end.',
@@ -338,6 +342,12 @@
           if (b.p) return '<p>' + esc(t(b.p, lang)) + '</p>';
           if (b.list) return '<ul>' + b.list.map(function (li) { return '<li>' + esc(t(li, lang)) + '</li>'; }).join('') + '</ul>';
           if (b.callout) return '<div class="cs-callout glass"><span class="q">&ldquo;</span>' + esc(t(b.callout, lang)) + '&rdquo;</div>';
+          if (b.img) {
+            var cap = b.caption ? '<figcaption>' + esc(t(b.caption, lang)) + '</figcaption>' : '';
+            return '<figure class="cs-figure glass-card">'
+              + '<img src="' + esc(b.img) + '" alt="' + esc(b.caption ? t(b.caption, lang) : d.title) + '" loading="lazy"'
+              + ' onerror="this.closest(\'figure\').classList.add(\'is-missing\')" />' + cap + '</figure>';
+          }
           return '';
         }).join('');
         return '<h2>' + esc(t(s.h, lang)) + '</h2>' + inner;
