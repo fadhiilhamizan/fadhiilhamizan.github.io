@@ -1,0 +1,1 @@
+var e={lukis(){},kartuAlbum:()=>[]};export{e as t};
