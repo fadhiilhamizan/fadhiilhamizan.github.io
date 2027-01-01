@@ -1,1 +1,0 @@
-function e(){try{if(localStorage.getItem(`rakit-suara`)===`mati`)return null}catch{}try{return new AudioContext}catch{return null}}export{e as t};
